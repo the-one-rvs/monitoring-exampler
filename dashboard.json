@@ -1,0 +1,45 @@
+{
+  "title": "Service SLI / SLO",
+  "panels": [
+    {
+      "title": "Availability",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sli:http_availability:ratio5m",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "title": "Error Budget Burn Rate",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "slo:http_error_budget_burn:rate5m",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "title": "Latency p95",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "sli:http_latency:p95",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "title": "Request Rate",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "sli:http_requests:rate5m",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}

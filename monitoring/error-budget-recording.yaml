@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: error-budget-recording
+  namespace: monitoring
+spec:
+  groups:
+  - name: errorbudget.rules
+    rules:
+
+    - record: sli:http_error_ratio:rate5m
+      expr: |
+        sli:http_requests_error:rate5m
+        /
+        sli:http_requests:rate5m
+
+    - record: slo:http_error_budget_consumed:ratio
+      expr: |
+        sli:http_error_ratio:rate5m
+        /
+        0.001
+
+    - record: slo:http_error_budget_remaining:ratio
+      expr: |
+        1 - slo:http_error_budget_consumed:ratio

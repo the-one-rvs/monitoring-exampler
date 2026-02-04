@@ -1,0 +1,31 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: slo-alerts
+  namespace: monitoring
+spec:
+  groups:
+  - name: slo.alerts
+    rules:
+
+    # Page
+    - alert: SLOErrorBudgetBurnHigh
+      expr: |
+        slo:http_error_budget_burn:rate5m > 14
+      for: 2m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Error budget burning too fast"
+        description: "Service will exhaust SLO error budget in hours"
+
+    # Ticket
+    - alert: SLOErrorBudgetBurnModerate
+      expr: |
+        slo:http_error_budget_burn:rate5m > 6
+      for: 15m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Elevated error budget burn"
+        description: "SLO at risk if behavior continues"

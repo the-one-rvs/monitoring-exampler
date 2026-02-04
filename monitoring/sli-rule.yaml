@@ -1,0 +1,39 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: sli-recordings
+  namespace: monitoring
+spec:
+  groups:
+  - name: sli.rules
+    rules:
+
+    # Total requests
+    - record: sli:http_requests:rate5m
+      expr: |
+        sum(rate(http_requests_total[5m]))
+
+    # Successful requests
+    - record: sli:http_requests_success:rate5m
+      expr: |
+        sum(rate(http_requests_total{status=~"2.."}[5m]))
+
+    # Error requests
+    - record: sli:http_requests_error:rate5m
+      expr: |
+        sum(rate(http_requests_total{status!~"2.."}[5m]))
+
+    # Availability ratio
+    - record: sli:http_availability:ratio5m
+      expr: |
+        sli:http_requests_success:rate5m
+        /
+        sli:http_requests:rate5m
+
+    # Latency p95
+    - record: sli:http_latency:p95
+      expr: |
+        histogram_quantile(
+          0.95,
+          sum(rate(http_request_duration_seconds_bucket[5m])) by (le)
+        )
