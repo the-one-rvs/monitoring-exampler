@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sli-service
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sli-service
+  template:
+    metadata:
+      labels:
+        app: sli-service
+    spec:
+      containers:
+      - name: sli-service
+        image: quasarcelestio/sli-app:latest
+        ports:
+        - containerPort: 8080
